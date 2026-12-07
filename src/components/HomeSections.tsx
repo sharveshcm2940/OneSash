@@ -317,10 +317,12 @@ export function FoundersQuote() {
                       target="_blank"
                       rel="noopener"
                       data-track="founder_linkedin_click"
+                      aria-label={`${p.name}, ${p.role} of OneSash on LinkedIn`}
                       className="inline-flex items-center gap-2 rounded-full border border-line-strong py-1.5 pl-2 pr-3.5 text-[12px] text-paper/80 transition-colors hover:border-orange hover:text-paper"
                     >
                       <Icon name="linkedin" className="h-4 w-4" />
-                      {p.name}
+                      <span>{p.name}</span>
+                      <span className="text-mute">· {p.role}</span>
                     </a>
                   ))}
               </span>

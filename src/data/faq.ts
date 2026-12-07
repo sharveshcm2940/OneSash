@@ -21,9 +21,10 @@ export const faqs: Faq[] = [
   },
   {
     group: 'Company',
+    featured: true,
     q: 'Who founded OneSash?',
-    a: 'OneSash was founded by Sharvesh CM and Sarveshvaran A, two engineering students who set out to help businesses replace time-consuming manual work — paperwork, record keeping and repetitive daily tasks — with practical software.',
-    links: [{ label: 'A message from our founders', href: '/about/' }],
+    a: 'OneSash was founded by Sharvesh CM and Sarveshvaran A. As Founders of OneSash, they set out to help businesses replace time-consuming manual work — paperwork, record keeping and repetitive daily tasks — with practical websites, apps and custom software.',
+    links: [{ label: 'A message from our founders', href: '/about/#founders-h' }],
   },
   {
     group: 'Services',
@@ -65,8 +66,28 @@ export const faqs: Faq[] = [
   {
     group: 'Working together',
     featured: true,
+    q: 'How are projects scoped and priced at OneSash?',
+    a: 'Every project begins with a written scope and fixed-milestone estimate before any code is written. Indicative project budgets range from under ₹1 lakh for focused websites up to ₹15 lakh or more for full custom CRM, ERP or multi-platform applications — agreed in writing up front so there are no surprise bills.',
+    links: [{ label: 'Request a written estimate', href: '/contact/#enquiry' }],
+  },
+  {
+    group: 'Working together',
+    featured: true,
+    q: 'Who owns the source code, domain and hosting accounts?',
+    a: 'You do. Upon delivery, your business owns 100% of the custom source code, documentation, domain names and cloud hosting accounts. We never lock clients into proprietary platforms.',
+    links: [{ label: 'Our written commitments', href: '/about/' }],
+  },
+  {
+    group: 'Working together',
+    q: 'How quickly can we start, and how long does a typical build take?',
+    a: 'After our first conversation, we typically deliver a written scope and estimate within a few days. Focused websites and clickable prototypes usually ship in 2 to 4 weeks, while custom web applications, CRMs and ERPs ship their first production release in 4 to 12 weeks with working demos throughout.',
+    links: [{ label: 'How our 4-stage process works', href: '/about/#process' }],
+  },
+  {
+    group: 'Working together',
+    featured: true,
     q: 'How do I start a project with OneSash?',
-    a: 'Fill in the project enquiry on the contact page — it takes about two minutes. The form prepares your message and you send it through WhatsApp or your own email app, so you can read it first. We then arrange a conversation and, if it is a good fit, send a written scope and estimate.',
+    a: 'Fill in the project enquiry on the contact page — it takes about two minutes. The form prepares your message and you send it through WhatsApp or your own email app, so you can read it first. Founders Sharvesh CM and Sarveshvaran A reply directly to arrange a conversation and prepare a written scope.',
     links: [{ label: 'Project enquiry', href: '/contact/#enquiry' }],
   },
   {

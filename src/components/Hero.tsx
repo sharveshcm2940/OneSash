@@ -49,15 +49,15 @@ export function Hero({ robotRef, assets, failed, awake, pointer, reducedMotion, 
         }}
       />
 
-      {/* headline, set behind the robot */}
-      <div className="pointer-events-none absolute inset-x-0 top-[15svh] z-10 px-5 text-center sm:top-[13svh]">
+      {/* headline, locked cleanly right above the crown of the robot across all aspect ratios */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(115px+56.5svh+env(safe-area-inset-bottom))] z-30 px-5 text-center sm:bottom-[75.2svh]">
         <h1
           aria-label={hero.headline}
-          className="display text-paper text-[clamp(3.6rem,18vw,5.75rem)] sm:text-[clamp(4rem,10.5vw,12.5rem)] sm:portrait:text-[16vw]"
+          className="display text-paper text-[clamp(3rem,14.5vw,3.75rem)] [text-shadow:0_6px_28px_rgba(5,5,5,0.85)] sm:text-[clamp(3.25rem,min(8.8vw,11svh),8.25rem)]"
         >
           {words.map((word, w) => (
-            <span key={w} className="block whitespace-nowrap sm:inline sm:portrait:block">
-              {w > 0 && <span className="hidden sm:inline sm:portrait:hidden">{' '}</span>}
+            <span key={w} className="block whitespace-nowrap sm:inline">
+              {w > 0 && <span className="hidden sm:inline">{' '}</span>}
               {word.split('').map((ch, i) => (
                 <span
                   key={i}
@@ -74,7 +74,7 @@ export function Hero({ robotRef, assets, failed, awake, pointer, reducedMotion, 
       </div>
 
       {/* the robot */}
-      <div className="pointer-events-none absolute bottom-[calc(150px+env(safe-area-inset-bottom))] left-1/2 z-20 w-[max(640px,min(100vw,calc((100svh-60px)*1.6),1320px))] -translate-x-1/2 sm:bottom-0 sm:w-[max(720px,min(100vw,calc((100svh-60px)*1.6),1320px))] sm:portrait:w-[min(135vw,1320px)]">
+      <div className="pointer-events-none absolute bottom-[calc(115px+env(safe-area-inset-bottom))] left-1/2 z-20 w-[102svh] -translate-x-1/2 sm:bottom-0 sm:w-[138svh]">
         {failed ? (
           <img
             src="/assets/robot/robot-reference.webp"

@@ -18,8 +18,8 @@ import type { EyeGeometry, RobotControl } from '../hooks/useRobotAnimation'
 type Phase = 'loading' | 'handoff' | 'leaving' | 'done'
 
 /** Minimum time on the boot screen so the wake-up can be seen. Progress is never faked. */
-const MIN_BOOT_MS = 1600
-const MIN_BOOT_MS_REDUCED = 300
+const MIN_BOOT_MS = 1100
+const MIN_BOOT_MS_REDUCED = 250
 /** The full boot plays once per browser session; later visits wake the robot directly. */
 const SEEN_KEY = 'onesash-booted'
 
@@ -55,8 +55,12 @@ export function HomePage({ onAwake }: { onAwake: () => void }) {
     } catch {
       /* storage unavailable: play the boot */
     }
-    if (seen) setPhase('done')
-    else document.body.classList.add('is-booting')
+    if (seen) {
+      setPhase('done')
+      wake()
+    } else {
+      document.body.classList.add('is-booting')
+    }
 
     let last = 0
     const onProgress = (f: number) => {
@@ -77,8 +81,7 @@ export function HomePage({ onAwake }: { onAwake: () => void }) {
         setError(e.message)
       })
       .finally(() => {
-        if (ac.signal.aborted) return
-        if (seen) return wake()
+        if (ac.signal.aborted || seen) return
         const min = reducedMotion.current ? MIN_BOOT_MS_REDUCED : MIN_BOOT_MS
         setTimeout(() => setPhase('handoff'), Math.max(0, min - (performance.now() - started)))
       })

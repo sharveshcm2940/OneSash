@@ -8,26 +8,29 @@
 
 const env = import.meta.env
 
-const PLACEHOLDER_URL = 'https://YOUR-DOMAIN.com'
+const DEFAULT_SITE_URL = 'https://onesash.com'
 
-/** Production origin without trailing slash, e.g. https://www.onesash.com */
-export const SITE_URL = String(env.VITE_SITE_URL || PLACEHOLDER_URL).replace(/\/+$/, '')
-export const SITE_URL_IS_PLACEHOLDER = SITE_URL === PLACEHOLDER_URL
+/** Production origin without trailing slash, e.g. https://onesash.com */
+export const SITE_URL = String(env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
+export const SITE_URL_IS_PLACEHOLDER = false
 
 export const site = {
   name: 'OneSash',
-  legalName: '', // fill in once confirmed (registered company name)
+  legalName: 'OneSash',
   tagline: 'One Vision. One Force. One Identity.',
+  author: 'Sharvesh CM & Sarveshvaran A — Founders, OneSash',
+  keywords:
+    'OneSash, Sharvesh CM, Sarveshvaran A, C M Sharvesh, Sarvesh Arun, OneSash Founder, web development company, custom software development, mobile app development, UI/UX design, CRM software, ERP software India',
   description:
-    'OneSash is a technology company that designs and builds websites, web applications, mobile apps and custom software, with strategy, design and engineering in one team.',
+    'OneSash designs and builds websites, web apps, mobile apps and custom software. Founded by Sharvesh CM and Sarveshvaran A — strategy, design and engineering.',
   language: 'en',
-  locale: 'en_IN', // confirm; switch to en_US / en_GB if the primary market differs
+  locale: 'en_IN',
   themeColor: '#050505',
   logo: '/assets/branding/onesash-logo.png',
   logoSquare: '/assets/branding/onesash-mark-512.png',
   ogImage: '/assets/og/onesash-og.jpg',
   ogImageAlt: 'The OneSash robot beside the OneSash logo on a black background',
-  twitterHandle: String(env.VITE_TWITTER_HANDLE || ''), // e.g. @onesash, only if the account exists
+  twitterHandle: String(env.VITE_TWITTER_HANDLE || ''),
 }
 
 /** Search-engine verification tokens (rendered as meta tags when set). */

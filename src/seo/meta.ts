@@ -15,9 +15,12 @@ export const ROBOTS_NOINDEX = 'noindex, follow'
 export function renderHead(route: Route): string {
   const url = route.page === 'notfound' ? `${SITE_URL}/` : absoluteUrl(route.path)
   const og = absoluteUrl(site.ogImage)
+  const author = route.post?.author && route.post.author !== site.name ? `${route.post.author} — Founder, OneSash` : site.author
   const tags = [
     `<title>${esc(route.title)}</title>`,
     `<meta name="description" content="${esc(route.description)}" />`,
+    `<meta name="author" content="${esc(author)}" />`,
+    `<meta name="keywords" content="${esc(route.keywords ?? site.keywords)}" />`,
     `<meta name="robots" content="${route.index ? ROBOTS_INDEX : ROBOTS_NOINDEX}" />`,
     route.page !== 'notfound' ? `<link rel="canonical" href="${url}" />` : '',
     `<meta property="og:type" content="${route.ogType ?? 'website'}" />`,
@@ -31,6 +34,7 @@ export function renderHead(route: Route): string {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${esc(site.ogImageAlt)}" />`,
     route.post?.datePublished ? `<meta property="article:published_time" content="${route.post.datePublished}" />` : '',
+    route.post?.author ? `<meta property="article:author" content="${esc(route.post.author)}" />` : '',
     route.post ? `<meta property="article:section" content="${esc(route.post.category)}" />` : '',
     `<meta name="twitter:card" content="summary_large_image" />`,
     site.twitterHandle ? `<meta name="twitter:site" content="${esc(site.twitterHandle)}" />` : '',
@@ -49,14 +53,46 @@ export function renderHead(route: Route): string {
   return tags.filter(Boolean).join('\n    ')
 }
 
-/** Dev / client-side fallback: keep the tab title and description in sync. */
+/** Dev / client-side fallback: keep the tab title, meta tags, canonical and JSON-LD in sync. */
 export function applyClientMeta(route: Route) {
   document.title = route.title
-  let d = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-  if (!d) {
-    d = document.createElement('meta')
-    d.name = 'description'
-    document.head.appendChild(d)
+  const setMeta = (attrName: 'name' | 'property', key: string, content: string) => {
+    let el = document.querySelector<HTMLMetaElement>(`meta[${attrName}="${key}"]`)
+    if (!el) {
+      el = document.createElement('meta')
+      el.setAttribute(attrName, key)
+      document.head.appendChild(el)
+    }
+    el.content = content
   }
-  d.content = route.description
+  const canonicalUrl = typeof window !== 'undefined' ? window.location.origin + window.location.pathname : absoluteUrl(route.path)
+  setMeta('name', 'description', route.description)
+  setMeta('name', 'author', route.post?.author && route.post.author !== site.name ? `${route.post.author} — Founder, OneSash` : site.author)
+  setMeta('name', 'keywords', route.keywords ?? site.keywords)
+  setMeta('property', 'og:title', route.title)
+  setMeta('property', 'og:description', route.description)
+  setMeta('property', 'og:url', canonicalUrl)
+  setMeta('name', 'twitter:title', route.title)
+  setMeta('name', 'twitter:description', route.description)
+
+  if (route.page !== 'notfound') {
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'canonical'
+      document.head.appendChild(link)
+    }
+    link.href = canonicalUrl
+  }
+
+  const schema = route.schema()
+  if (Object.keys(schema).length) {
+    let script = document.querySelector<HTMLScriptElement>('script[type="application/ld+json"]')
+    if (!script) {
+      script = document.createElement('script')
+      script.type = 'application/ld+json'
+      document.head.appendChild(script)
+    }
+    script.textContent = JSON.stringify(schema)
+  }
 }

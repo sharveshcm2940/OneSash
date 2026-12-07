@@ -36,14 +36,14 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: 'website-vs-web-application',
-    status: 'draft',
+    status: 'published',
     title: 'Website or web application: what is the difference, and which do you need?',
     seoTitle: 'Website vs Web Application: Which Do You Need? | OneSash',
     description:
       'How websites and web applications differ in purpose, build effort and running costs, plus five questions that tell you which one your project needs.',
     category: 'Development Guides',
-    author: 'OneSash',
-    datePublished: '',
+    author: 'Sharvesh CM',
+    datePublished: '2026-12-01',
     readingMinutes: 6,
     related: [
       { label: 'Web development at OneSash', href: '/services/#web-development' },
@@ -98,14 +98,14 @@ export const posts: Post[] = [
   },
   {
     slug: 'what-is-custom-software-development',
-    status: 'draft',
+    status: 'published',
     title: 'What is custom software development, and when is it worth it?',
     seoTitle: 'What Is Custom Software Development? | OneSash',
     description:
       'What custom software is, how it compares with off-the-shelf tools, the signs a business has outgrown them, and how to reduce the risk of a custom build.',
     category: 'Software Development',
-    author: 'OneSash',
-    datePublished: '',
+    author: 'Sarveshvaran A',
+    datePublished: '2026-12-03',
     readingMinutes: 7,
     related: [
       { label: 'Custom software at OneSash', href: '/services/#custom-software-development' },
@@ -152,6 +152,92 @@ export const posts: Post[] = [
       },
       { type: 'h2', text: 'What a typical engagement looks like' },
       { type: 'p', text: 'A sensible custom project moves from conversation to a written scope, then into short design and build cycles with demos, followed by launch and ongoing support. The details vary, but visible progress and a clear owner for decisions matter more than any particular methodology.' },
+    ],
+  },
+  {
+    slug: 'how-to-choose-a-software-development-company',
+    status: 'published',
+    title: 'How to choose a software development company (and avoid costly hand-offs)',
+    seoTitle: 'How to Choose a Software Development Company | OneSash',
+    description:
+      'A buyer’s checklist for evaluating web and software development companies: written scopes, regular working demos, code ownership and direct founder accountability.',
+    category: 'Project Insights',
+    author: 'Sharvesh CM',
+    datePublished: '2026-12-05',
+    readingMinutes: 6,
+    related: [
+      { label: 'How OneSash runs a project', href: '/about/#process' },
+      { label: 'Start a project enquiry', href: '/contact/#enquiry' },
+    ],
+    body: [
+      { type: 'p', text: 'Most software projects that run over budget or miss the mark fail for organizational reasons rather than technical ones. When strategy, UI/UX design and engineering are split across separate vendors — or handed from a sales team to junior contractors — context disappears at every hand-off.' },
+      { type: 'h2', text: '1. Insist on one accountable team from start to finish' },
+      { type: 'p', text: 'Ask who will actually design and write the code after you sign. At OneSash, the people who scope your project in the first conversation are the same people who design the interface, write the production code and support the release.' },
+      { type: 'h2', text: '2. Require a written scope before paying to build' },
+      { type: 'p', text: 'Verbal promises lead to surprise change requests. A trustworthy partner puts the first-release deliverables, timeline and cost in writing before development begins, so both sides can measure progress against the same document.' },
+      { type: 'h2', text: '3. Compare working models' },
+      {
+        type: 'table',
+        head: ['Criteria', 'Fragmented vendors', 'One accountable team (OneSash)'],
+        rows: [
+          ['Point of contact', 'Account manager relaying messages', 'Direct access to founders & builders'],
+          ['Progress visibility', 'Slide decks until final reveal', 'Working software shown at regular demos'],
+          ['Scope & pricing', 'Vague estimates that drift', 'Written scope and fixed milestones'],
+          ['Code & hosting ownership', 'Often locked to agency accounts', '100% client-owned code, domain and cloud'],
+        ],
+      },
+      { type: 'h2', text: '4. Five questions to ask before signing a contract' },
+      {
+        type: 'ol',
+        items: [
+          'Can we open and test live software or websites you have shipped recently?',
+          'Will we receive a written scope, timeline and cost before development starts?',
+          'How often will we see working software during the build?',
+          'Who owns the source code repository, domain and hosting accounts from day one?',
+          'What happens after launch if we want to maintain the product in-house?',
+        ],
+      },
+      { type: 'p', text: 'If an agency answers all five plainly and in writing, you have a partner worth building with.' },
+    ],
+  },
+  {
+    slug: 'software-project-cost-and-timeline-guide',
+    status: 'published',
+    title: 'How software and website projects are scoped, priced and delivered',
+    seoTitle: 'Software Project Scope, Timeline & Cost Guide | OneSash',
+    description:
+      'What drives website, app and custom software budgets and timelines in India, how fixed milestones prevent budget overruns, and what to include in your brief.',
+    category: 'Development Guides',
+    author: 'Sarveshvaran A',
+    datePublished: '2026-12-06',
+    readingMinutes: 6,
+    related: [
+      { label: 'Explore OneSash services', href: '/services/' },
+      { label: 'Send a project enquiry', href: '/contact/#enquiry' },
+    ],
+    body: [
+      { type: 'p', text: 'When business owners ask how much a website, mobile app or custom CRM/ERP costs, the honest answer depends on three things: how many distinct user roles exist, what data and rules the system manages, and which external tools it connects to.' },
+      { type: 'h2', text: 'Typical project tiers and timelines' },
+      {
+        type: 'table',
+        head: ['Project type', 'Typical scope', 'Typical first-release window'],
+        rows: [
+          ['Portfolio or brand website', 'Custom design, responsive pages, inquiry/booking flow, technical SEO', '2–4 weeks'],
+          ['Website with CMS or ordering', 'Editor dashboard, dynamic catalogue or menu, cart/booking workflow', '3–6 weeks'],
+          ['Custom CRM, ERP or web app', 'Role-based sign-in, database, dashboards, invoicing/compliance, reporting', '6–12 weeks'],
+        ],
+      },
+      { type: 'h2', text: 'How to keep budget and timeline predictable' },
+      {
+        type: 'ul',
+        items: [
+          'Ship the highest-value workflow first rather than waiting six months for twenty secondary features.',
+          'Validate unfamiliar user flows with a clickable prototype before writing back-end code.',
+          'Review working software at regular demos so small course corrections happen early.',
+        ],
+      },
+      { type: 'h2', text: 'What to send in your first message' },
+      { type: 'p', text: 'You do not need a 40-page specification to start. Tell us who will use the product, what manual work or problem it solves, and your target launch window. We will turn that into a clear written scope and estimate.' },
     ],
   },
 ]

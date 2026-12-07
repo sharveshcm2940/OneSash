@@ -73,6 +73,9 @@ function FoundersMessage() {
               {founders.people.map((p, i) => (
                 <motion.li
                   key={p.name}
+                  id={p.id}
+                  itemScope
+                  itemType="https://schema.org/Person"
                   initial={reduce ? false : { opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -82,22 +85,32 @@ function FoundersMessage() {
                   <span aria-hidden="true" className="absolute right-0 top-0 h-3 w-3 bg-orange transition-transform duration-500 group-hover:scale-150" />
                   <span className="flex items-center justify-between gap-4">
                     <span>
-                      <span className="block text-[1.05rem] font-semibold leading-tight">{p.name}</span>
-                      <span className="mt-1 block text-[12px] text-mute">{p.role}</span>
+                      <span itemProp="name" className="block text-[1.05rem] font-semibold leading-tight">
+                        {p.name}
+                      </span>
+                      <span className="mt-1 block text-[12px] text-amber">
+                        <span itemProp="jobTitle">{p.role}</span>, <span itemProp="worksFor">OneSash</span>
+                      </span>
                     </span>
                     {p.linkedin && (
                       <a
+                        itemProp="sameAs"
                         href={p.linkedin}
                         target="_blank"
                         rel="noopener"
                         data-track="founder_linkedin_click"
-                        aria-label={`${p.name} on LinkedIn`}
-                        className="mr-3 inline-flex items-center gap-2 rounded-full border border-line-strong py-1.5 pl-2 pr-3 text-[12px] text-paper/80 transition-colors hover:border-orange hover:bg-orange hover:text-paper"
+                        aria-label={`${p.name}, ${p.role} of OneSash on LinkedIn`}
+                        className="mr-3 inline-flex shrink-0 items-center gap-2 rounded-full border border-line-strong py-1.5 pl-2 pr-3 text-[12px] text-paper/80 transition-colors hover:border-orange hover:bg-orange hover:text-paper"
                       >
                         <Icon name="linkedin" className="h-4 w-4" /> LinkedIn
                       </a>
                     )}
                   </span>
+                  {p.bio && (
+                    <span itemProp="description" className="mt-3 block border-t border-line pt-3 text-[13px] leading-[1.6] text-fog">
+                      {p.bio}
+                    </span>
+                  )}
                 </motion.li>
               ))}
             </ul>

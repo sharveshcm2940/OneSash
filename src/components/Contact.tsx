@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { contact, founders, isChannel } from '../data/siteContent'
+import { contact, isChannel } from '../data/siteContent'
 import { Reveal, SectionLabel } from './ui'
 import { Magnetic, RollText } from './fx'
 import { Icon, type IconName } from './icons'
@@ -144,14 +144,6 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   )
 }
 
-const initials = (n: string) =>
-  n
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
-
 export function Contact({ index = '06', ctaHref = '/contact/#enquiry' }: { index?: string; ctaHref?: string }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
@@ -164,7 +156,6 @@ export function Contact({ index = '06', ctaHref = '/contact/#enquiry' }: { index
   const email = isChannel(contact.email) ? contact.email.value : null
   const phones = contact.phones.filter(isChannel)
   const insta = contact.socials.find((x) => x.verified && x.label === 'Instagram')
-  const people = founders.people.filter((p) => p.linkedin)
   const steps = ['Tell us what you want to build', 'A conversation about fit and approach', 'A written scope and estimate']
 
   return (
@@ -184,7 +175,7 @@ export function Contact({ index = '06', ctaHref = '/contact/#enquiry' }: { index
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '0px 0px -10% 0px' }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="relative flex flex-col overflow-hidden rounded-[28px] bg-orange-deep p-7 text-paper sm:p-10 md:col-span-2 lg:col-span-5 lg:row-span-3"
+            className="relative flex flex-col overflow-hidden rounded-[28px] bg-orange-deep p-7 text-paper sm:p-10 md:col-span-2 lg:col-span-5 lg:row-span-2"
           >
             <p className="text-[13px] font-semibold text-paper/75">Start a project</p>
             <p className="mt-4 max-w-md text-[1.45rem] font-semibold leading-[1.3] tracking-[-0.02em] sm:text-[1.7rem]">{contact.text}</p>
@@ -279,42 +270,6 @@ export function Contact({ index = '06', ctaHref = '/contact/#enquiry' }: { index
                   <li key={ph.value}>
                     <a href={`tel:${ph.value.replace(/[^+\d]/g, '')}`} className="text-[1.05rem] font-semibold tracking-[-0.01em] hover:text-amber">
                       {ph.value}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Tile>
-          )}
-
-          {/* Founders */}
-          {people.length > 0 && (
-            <Tile i={5} className="md:col-span-2 lg:col-span-7">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-[13px] text-mute">Talk to the founders</p>
-                {isChannel(contact.location) && <p className="text-[12px] text-mute">{contact.location.value}</p>}
-              </div>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {people.map((p) => (
-                  <li key={p.name}>
-                    <a
-                      href={p.linkedin}
-                      target="_blank"
-                      rel="noopener"
-                      data-track="founder_linkedin_click"
-                      className="group/f flex items-center gap-4 rounded-[18px] border border-line bg-ink p-4 transition-colors duration-300 hover:border-orange"
-                    >
-                      <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper text-[14px] font-semibold text-ink transition-colors duration-300 group-hover/f:bg-orange group-hover/f:text-paper">
-                        {initials(p.name)}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[1.05rem] font-semibold leading-tight">{p.name}</span>
-                        <span className="mt-0.5 block text-[12px] text-mute">{p.role} · LinkedIn</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-[12px] text-paper/70 transition-colors group-hover/f:text-paper">
-                        <Icon name="linkedin" className="h-4 w-4" />
-                        <span className="sr-only">on LinkedIn</span>
-                        <span aria-hidden="true">↗</span>
-                      </span>
                     </a>
                   </li>
                 ))}

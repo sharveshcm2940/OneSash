@@ -38,7 +38,7 @@ for (const m of template.matchAll(/<link rel="stylesheet"[^>]*href="(\/[^"]+\.cs
 const page = (route) => {
   const { html, head } = ssr.render(route)
   return shell
-    .replace('<!--app-head-->', head)
+    .replace(/<!--app-head-start-->[\s\S]*?<!--app-head-->|<!--app-head-->/, head)
     .replace('<!--app-preload-->', route.page === 'home' ? HOME_PRELOAD : '')
     .replace('<!--app-html-->', html)
 }

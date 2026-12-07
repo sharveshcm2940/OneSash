@@ -551,13 +551,27 @@ export const caseStudyAnatomy = [
 /** Founders — supplied by OneSash (verified). Message condensed from the founders' own text. */
 export const founders = {
   people: [
-    { name: 'Sharvesh CM', role: 'Co-founder', linkedin: 'https://www.linkedin.com/in/c-m-sharvesh-847066332/' },
-    { name: 'Sarveshvaran A', role: 'Co-founder', linkedin: 'https://www.linkedin.com/in/sarvesh-arun-8b1904337/' },
+    {
+      id: 'sharvesh-cm',
+      name: 'Sharvesh CM',
+      alternateNames: ['C M Sharvesh', 'Sharvesh C M', 'Sharvesh'],
+      role: 'Founder',
+      bio: 'Founder of OneSash. Engineering student building practical websites, web applications, CRM and ERP software, and business workflow automation.',
+      linkedin: 'https://www.linkedin.com/in/c-m-sharvesh-847066332/',
+    },
+    {
+      id: 'sarveshvaran-a',
+      name: 'Sarveshvaran A',
+      alternateNames: ['Sarvesh Arun', 'A Sarveshvaran', 'Sarveshvaran'],
+      role: 'Founder',
+      bio: 'Founder of OneSash. Engineering student building custom business software, web platforms, mobile apps and digital identity systems.',
+      linkedin: 'https://www.linkedin.com/in/sarvesh-arun-8b1904337/',
+    },
   ],
   heading: ['A message from', 'our founders.'],
   lead: ['Built to simplify business.', 'Driven to make it better.'],
   body: [
-    'OneSash was started by two engineering students with one simple question: why should businesses spend valuable time on work that technology can handle?',
+    'OneSash was founded by Sharvesh CM and Sarveshvaran A, two engineering students with one simple question: why should businesses spend valuable time on work that technology can handle?',
     'Too many hours go into paperwork, records, customer tracking and repetitive daily tasks. We build practical software that automates that routine — so owners can spend their time on growth, customers and profitability.',
     'As student founders, we know meaningful work takes curiosity and consistency. We work closely with every business, understand its challenges, and build technology that creates measurable value.',
   ],
